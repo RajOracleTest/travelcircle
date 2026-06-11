@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Circle UI Preview</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="logo-route"></span>
+        </span>
+        <span>Travel Circle</span>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#landing">Home</a>
+        <a href="#login">Login</a>
+        <a href="#register">Register</a>
+        <a href="#dashboard">Traveler Portal</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="landing">
+        <div class="hero-copy">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="logo-route"></span>
+          </span>
+          <p class="eyebrow">Verified solo travel meetups</p>
+          <h1>Travel Circle</h1>
+          <p class="lede">
+            Match privately with verified solo travelers who want the same city,
+            activity, and time window.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#register">Register</a>
+            <a class="button secondary" href="#login">Login</a>
+          </div>
+        </div>
+        <div class="travel-gallery" aria-label="Travel photo preview">
+          <img class="gallery-large" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Scenic road through desert mountains" />
+          <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=520&q=80" alt="Travelers exploring a city together" />
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=520&q=80" alt="Beach travel destination" />
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=520&q=80" alt="Mountain lake landscape" />
+        </div>
+      </section>
+
+      <section class="login-section screen-section" id="login">
+        <div>
+          <p class="eyebrow">Traveler Login</p>
+          <h2>Access your private portal</h2>
+          <p>
+            Verified travelers can create ideas and see matches. Admins can use
+            the admin console after first-time login.
+          </p>
+        </div>
+        <form class="login-panel" id="traveler-login-form" aria-label="Login preview">
+          <h2>Welcome back</h2>
+          <div class="test-credentials">
+            <span><strong>Test username</strong> maya@example.com</span>
+            <span><strong>Password</strong> travel123</span>
+          </div>
+          <label for="traveler-email">Email</label>
+          <input id="traveler-email" value="maya@example.com" autocomplete="username" />
+          <label for="traveler-password">Password</label>
+          <input id="traveler-password" type="password" value="travel123" autocomplete="current-password" />
+          <button type="submit">Login</button>
+          <p>Pending users can login only after admin approval.</p>
+          <p class="form-error" id="traveler-login-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="split-section screen-section" id="register">
+        <div>
+          <p class="eyebrow">Step 1</p>
+          <h2>Registration</h2>
+          <p>
+            Travelers submit identity details for review. Documents stay hidden
+            from other users and are only visible in the admin console.
+          </p>
+        </div>
+        <form class="form-card">
+          <div class="two-col">
+            <div>
+              <label>Name</label>
+              <input value="Maya Rao" />
+            </div>
+            <div>
+              <label>Email</label>
+              <input value="maya@example.com" />
+            </div>
+          </div>
+          <label>Password</label>
+          <input type="password" value="welcome123" />
+          <div class="two-col">
+            <div>
+              <label>Photo</label>
+              <div class="upload">profile_photo.jpg</div>
+            </div>
+            <div>
+              <label>Passport / Driver License</label>
+              <div class="upload">driver_license.pdf</div>
+            </div>
+          </div>
+          <button type="button">Submit for Verification</button>
+        </form>
+      </section>
+
+      <section class="app-shell screen-section" id="dashboard">
+        <aside class="sidebar">
+          <div class="brand compact">
+            <span class="brand-mark" aria-hidden="true">
+              <span class="logo-route"></span>
+            </span>
+            <span>Traveler</span>
+          </div>
+          <a class="active">Dashboard</a>
+          <a>Create Idea</a>
+          <a>Matches</a>
+          <a>Profile</a>
+        </aside>
+
+        <div class="workspace">
+          <div class="workspace-header">
+            <div class="traveler-heading">
+              <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=240&q=80" alt="Maya Rao profile" />
+              <div>
+                <p class="eyebrow">Traveler Portal</p>
+                <h2>Your private travel ideas</h2>
+                <p id="mock-user-summary">Maya Rao · maya@example.com</p>
+              </div>
+            </div>
+            <span class="status approved"><span class="check-icon">✓</span> Verified</span>
+          </div>
+
+          <div class="metrics">
+            <div>
+              <span>Active ideas</span>
+              <strong id="mock-idea-count">2</strong>
+            </div>
+            <div>
+              <span>Potential matches</span>
+              <strong id="mock-match-count">1</strong>
+            </div>
+            <div>
+              <span>Visible details</span>
+              <strong>Email only</strong>
+            </div>
+          </div>
+
+          <div class="content-grid">
+            <form class="form-card dense">
+              <h3>Create Travel Idea</h3>
+              <label>City</label>
+              <input value="Paris" />
+              <label>Activity</label>
+              <select>
+                <option>Museum</option>
+                <option>Park</option>
+                <option>Walking Tour</option>
+                <option>Food</option>
+              </select>
+              <div class="two-col">
+                <div>
+                  <label>Time</label>
+                  <input value="Jun 20, 2:00 PM" />
+                </div>
+                <div>
+                  <label>Duration</label>
+                  <input value="3 hours" />
+                </div>
+              </div>
+              <button type="button">Create Idea</button>
+            </form>
+
+            <div class="stack">
+              <div id="mock-ideas"></div>
+              <div id="mock-matches"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <script src="./mock-data.js"></script>
+  </body>
+</html>

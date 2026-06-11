@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Circle Admin</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="admin-auth-page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="logo-route"></span>
+        </span>
+        <span>Travel Circle Admin</span>
+      </div>
+      <nav aria-label="Admin">
+        <a href="/">Back to Website</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="admin-auth-shell" id="admin-login">
+        <div>
+          <p class="eyebrow">Admin Console</p>
+          <h1>Admin sign in</h1>
+          <p class="lede">
+            The verification queue is private and only appears after admin login.
+          </p>
+        </div>
+
+        <form class="login-panel" id="admin-login-form">
+          <h2>First-time credentials</h2>
+          <label for="admin-username">Username</label>
+          <input id="admin-username" value="admin" autocomplete="username" />
+          <label for="admin-password">Password</label>
+          <input id="admin-password" type="password" value="welcome123" autocomplete="current-password" />
+          <button type="submit">Open Admin Console</button>
+          <p>Admin can reset this password after first login.</p>
+          <p class="form-error" id="admin-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="admin-section admin-console-page" id="admin-console" aria-live="polite">
+        <div class="workspace-header">
+          <div>
+            <p class="eyebrow">Admin Console</p>
+            <h2>User verification queue</h2>
+          </div>
+          <span class="status pending" id="admin-pending-count">0 pending</span>
+        </div>
+
+        <div class="admin-login-note">
+          <div>
+            <p class="eyebrow">Logged in as</p>
+            <h3>admin</h3>
+          </div>
+          <div class="credential-list">
+            <span><strong>Role</strong> Verification Admin</span>
+            <span><strong>Password</strong> Reset available</span>
+          </div>
+          <p>Only admins can view identity documents.</p>
+        </div>
+
+        <div class="admin-grid">
+          <div class="queue" id="admin-users-list">
+            <div class="queue-row selected">
+              <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=160&q=80" alt="" />
+              <div>
+                <strong>Maya Rao</strong>
+                <span>maya@example.com</span>
+              </div>
+              <span class="status pending">Pending</span>
+            </div>
+            <div class="queue-row">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80" alt="" />
+              <div>
+                <strong>Alex Chen</strong>
+                <span>alex.chen@example.com</span>
+              </div>
+              <span class="status approved"><span class="check-icon">✓</span> Approved</span>
+            </div>
+            <div class="queue-row">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80" alt="" />
+              <div>
+                <strong>Sofia Martins</strong>
+                <span>sofia@example.com</span>
+              </div>
+              <span class="status rejected">Rejected</span>
+            </div>
+          </div>
+
+          <div class="review-card" id="admin-user-review">
+            <div class="review-header">
+              <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=240&q=80" alt="" />
+              <div>
+                <h3>Maya Rao</h3>
+                <p>31 · maya@example.com</p>
+              </div>
+            </div>
+            <dl>
+              <div><dt>Identity document</dt><dd>driver_license.pdf</dd></div>
+              <div><dt>Age group</dt><dd>30-40</dd></div>
+              <div><dt>Registered</dt><dd>June 11, 2026</dd></div>
+              <div><dt>Status</dt><dd>Pending review</dd></div>
+            </dl>
+            <div class="admin-actions">
+              <button class="approve">Approve</button>
+              <button class="reject">Reject</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-ideas-panel">
+          <div class="workspace-header">
+            <div>
+              <p class="eyebrow">Travel Ideas</p>
+              <h2>All ideas created by users</h2>
+            </div>
+            <span class="status approved" id="admin-idea-count">0 ideas</span>
+          </div>
+          <div class="queue" id="admin-ideas-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./admin.js"></script>
+  </body>
+</html>
